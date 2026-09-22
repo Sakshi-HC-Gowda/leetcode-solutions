@@ -16,6 +16,11 @@ class Solution {
     }
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
         int iniColor=image[sr][sc];
+
+        if (iniColor == color) {
+            return image;
+}
+
         int[][] ans=image;
         int delRow[]={-1,0,1,0};
         int delCol[]={0,1,0,-1};
