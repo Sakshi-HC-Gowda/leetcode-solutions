@@ -21,14 +21,12 @@ class Solution {
             if (window[c] <= need[c]) {
                 matched++;
             }
-
             while (matched == t.length()) {
 
                 if (right - left + 1 < minLength) {
                     minLength = right - left + 1;
                     start = left;
                 }
-
                 char remove = s.charAt(left);
                 window[remove]--;
 
@@ -39,7 +37,6 @@ class Solution {
                 left++;
             }
         }
-
         if (minLength == Integer.MAX_VALUE) {
             return "";
         } else {
