@@ -1,27 +1,26 @@
 class Solution {
     public boolean wordPattern(String pattern, String s) {
-        String[] words = s.split(" ");
-
-        if (pattern.length() != words.length)
+        String[] words=s.split(" ");
+        if(pattern.length()!=words.length){
             return false;
-
-        Map<Character, String> mp = new HashMap<>();
-        Map<String, Character> used = new HashMap<>();
-
-        for (int i = 0; i < pattern.length(); i++) {
-            char c = pattern.charAt(i);
-            String w = words[i];
-
-            if (mp.containsKey(c) && !mp.get(c).equals(w))
-                return false;
-
-            if (used.containsKey(w) && used.get(w) != c)
-                return false;
-
-            mp.put(c, w);
-            used.put(w, c);
         }
 
+        HashMap<Character,String> charToWord=new HashMap<>();
+        HashMap<String,Character> wordToChar=new HashMap<>();
+
+        for(int i=0;i<pattern.length();i++){
+            char ch=pattern.charAt(i);
+            String word=words[i];
+
+            if(charToWord.containsKey(ch)&&!charToWord.get(ch).equals(word)){
+                return false;
+            }
+            if(wordToChar.containsKey(word)&&wordToChar.get(word)!=ch){
+                return false;
+            }
+            charToWord.put(ch,word);
+            wordToChar.put(word,ch);
+        }
         return true;
     }
 }
