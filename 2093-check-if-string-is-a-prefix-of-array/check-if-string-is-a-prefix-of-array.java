@@ -1,18 +1,21 @@
 class Solution {
     public boolean isPrefixString(String s, String[] words) {
-        StringBuilder sb = new StringBuilder();
+        int index = 0;
 
-        for(String word:words){
-            sb.append(word);
+        for (String word : words) {
+            for (int j = 0; j < word.length(); j++) {
+                if (index >= s.length() ||
+                    s.charAt(index) != word.charAt(j)) {
+                    return false;
+                }
+                index++;
+            }
 
-            if(sb.toString().equals(s)){
+            if (index == s.length()) {
                 return true;
             }
-        if (sb.length() > sb.length()) {
-            return false;
-            }
         }
-            return false;
-        }
-        
+
+        return false;
     }
+}
