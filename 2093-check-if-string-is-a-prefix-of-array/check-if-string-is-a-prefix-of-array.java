@@ -7,6 +7,9 @@ class Solution {
             if(s.equals(result)){
             return true;
         }
+        if (result.length() > s.length()) {
+            return false;
+            }
         }
             return false;
         }
